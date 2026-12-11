@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohit Dochak, React Native developer</title>
+<meta name="description" content="Portfolio of Mohit Dochak, a React Native developer in Hisar with 4+ years shipping iOS and Android apps. Wasalt Consumer, Wasalt Business, and Kayanee, live on both stores.">
+<meta name="claude:search" content="Portfolio website of a React Native developer with four years of experience building cross-platform iOS and Android apps. It lists work experience, three published apps, technical skills, measurable results and contact links. Single page with light and dark themes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('anim');
+}
+</script>
+<style>
+:root{
+  --bg:#eef3f6;
+  --surface:#ffffff;
+  --ink:#12202b;
+  --muted:#51626f;
+  --line:#d5e0e6;
+  --accent:#0a6c74;
+  --accent-ink:#ffffff;
+  --warm:#d9532b;
+  --poster:#0c141b;
+  --poster-ink:#f4f7f8;
+  --poster-muted:#9fb0bc;
+  --glow:#4fc3cc;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'DM Sans','Segoe UI',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --shadow:0 18px 50px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e161d;--surface:#16212a;--ink:#e8eef2;--muted:#9fb0bc;--line:#26343f;
+    --accent:#4fc3cc;--accent-ink:#06262a;--warm:#ff8a65;color-scheme:dark;
+    --shadow:0 18px 50px color-mix(in srgb, #000 40%, transparent);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e161d;--surface:#16212a;--ink:#e8eef2;--muted:#9fb0bc;--line:#26343f;
+  --accent:#4fc3cc;--accent-ink:#06262a;--warm:#ff8a65;color-scheme:dark;
+  --shadow:0 18px 50px color-mix(in srgb, #000 40%, transparent);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0;
+  color:var(--ink);
+  font:17px/1.6 var(--body);
+  background-color:var(--bg);
+  background-image:radial-gradient(color-mix(in srgb, var(--ink) 16%, transparent) .7px, transparent .7px);
+  background-size:22px 22px;
+}
+h1,h2,h3{font-family:var(--display);line-height:1.05;text-wrap:balance;margin:0}
+a{color:var(--accent)}
+::selection{background:var(--glow);color:#06262a}
+a:focus-visible,button:focus-visible{outline:3px solid var(--warm);outline-offset:3px;border-radius:6px}
+.progress{
+  position:fixed;top:0;left:0;right:0;height:3px;z-index:7;
+  background:linear-gradient(90deg, var(--glow), var(--warm));
+  transform:scaleX(0);transform-origin:0 50%;
+}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:22px}
+.nav{
+  position:sticky;top:0;z-index:6;
+  background:color-mix(in srgb, var(--poster) 90%, transparent);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{display:inline-flex;align-items:center;font:700 18px var(--display);color:#fff;text-decoration:none;letter-spacing:-.02em;flex:0 0 auto}
+.brand i{font-style:normal;color:var(--glow);margin-left:.28em}
+.mark{width:9px;height:9px;margin-right:8px;background:var(--glow);box-shadow:0 0 0 4px rgba(79,195,204,.18)}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{
+  position:relative;color:#9fb0bc;text-decoration:none;font-weight:500;font-size:15px;
+  padding:6px 10px;border-radius:8px;white-space:nowrap;flex:0 0 auto;
+}
+.links a::after{
+  content:"";position:absolute;left:10px;right:10px;bottom:3px;height:2px;border-radius:2px;
+  background:var(--glow);transform:scaleX(0);transform-origin:left;transition:transform .2s ease;
+}
+.links a:hover,.links a[aria-current="true"]{color:#fff}
+.links a:hover::after,.links a[aria-current="true"]::after{transform:scaleX(1)}
+
+.hero{
+  position:relative;
+  background:
+    radial-gradient(720px 420px at 88% 18%, rgba(79,195,204,.28), transparent 60%),
+    radial-gradient(540px 360px at 0% 100%, rgba(217,83,43,.22), transparent 55%),
+    var(--poster);
+  color:var(--poster-ink);
+  overflow:hidden;
+}
+.hero-grid{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:minmax(0,1fr) 300px;
+  gap:36px;align-items:end;
+  padding-block:64px 36px;
+}
+.hero-grid::before{
+  content:"RN";
+  position:absolute;z-index:0;right:0;top:-18px;
+  font:700 clamp(160px,22vw,280px)/.78 var(--display);
+  letter-spacing:-.08em;color:transparent;
+  -webkit-text-stroke:1px rgba(79,195,204,.38);
+  pointer-events:none;user-select:none;
+}
+.hero-copy,.portrait{position:relative;z-index:1;min-width:0}
+.tag{
+  display:inline-block;font:500 12px var(--mono);letter-spacing:.04em;
+  color:var(--glow);border:1px solid rgba(79,195,204,.4);
+  background:rgba(79,195,204,.08);padding:6px 12px;border-radius:99px;margin-bottom:18px;
+}
+.hero h1{font-size:clamp(34px,5vw,64px);letter-spacing:-.045em;color:#fff}
+.hero h1 em{
+  display:block;font-style:normal;white-space:nowrap;
+  font-size:clamp(40px,11vw,88px);letter-spacing:-.05em;color:var(--glow);
+}
+.hero p{max-width:46ch;color:var(--poster-muted);font-size:18px;margin:18px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none;
+  border:1.5px solid transparent;transition:transform .18s ease, background .18s ease, color .18s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--glow);color:#06262a;border-color:var(--glow)}
+.btn.primary:hover{background:#fff;border-color:#fff}
+.btn.ghost{color:#fff;border-color:rgba(255,255,255,.35);background:transparent}
+.btn.ghost:hover{background:#fff;color:var(--poster)}
+.portrait{width:min(100%,300px)}
+.portrait::before,.portrait::after{
+  content:"";position:absolute;width:42%;height:38%;border:2px solid var(--glow);pointer-events:none;
+}
+.portrait::before{top:-12px;left:-12px;border-right:0;border-bottom:0}
+.portrait::after{right:-12px;bottom:-12px;border-left:0;border-top:0}
+.me{
+  width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;display:block;
+  border-radius:18px;background:#1c2a33;
+  box-shadow:0 24px 60px rgba(0,0,0,.35);
+}
+.marquee{overflow:hidden;border-block:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.22)}
+.marquee-track{display:flex;width:max-content}
+.marquee-group{display:flex;flex:0 0 auto}
+.marquee span{
+  font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(244,247,248,.78);padding:14px 0;
+}
+.marquee span::before{content:"·";color:var(--glow);padding:0 16px}
+.stats-slot{position:relative;z-index:1;padding:22px 0 28px}
+.stats{
+  display:grid;grid-template-columns:1fr;
+  background:#fff;color:#12202b;border-radius:20px;overflow:hidden;
+  box-shadow:0 24px 60px rgba(0,0,0,.28);
+}
+.stat{padding:22px 22px 20px;min-width:0}
+.stat + .stat{border-top:1px solid #e4ebef}
+.stat b{
+  display:block;font:700 clamp(34px,4vw,46px) var(--display);color:#0a6c74;
+  font-variant-numeric:tabular-nums;letter-spacing:-.04em;line-height:.95;
+}
+.stat .range{display:flex;align-items:baseline;gap:.28em;white-space:nowrap;font-size:clamp(28px,3vw,40px)}
+.stat .range span{color:inherit;font-size:1em}
+.stat .range .arrow{color:#7d909c;font-size:.65em}
+.stat > span{display:block;margin-top:8px;color:#51626f;font-size:14px}
+
+section.block{padding-block:72px}
+.sec-head{display:flex;align-items:flex-end;gap:16px;margin-bottom:28px}
+.num{
+  font:700 clamp(52px,7vw,88px)/.8 var(--display);letter-spacing:-.06em;
+  color:transparent;-webkit-text-stroke:1.5px var(--accent);flex:0 0 auto;
+}
+.eyebrow{font:500 12px var(--mono);color:var(--warm);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+section.block h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.04em}
+.tl{position:relative;display:grid;gap:16px;margin:0;padding:0 0 0 36px}
+.tl::before{
+  content:"";position:absolute;left:8px;top:28px;bottom:28px;width:2px;border-radius:2px;
+  background:linear-gradient(var(--accent), var(--warm));
+}
+.job{
+  position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;
+  box-shadow:var(--shadow);transition:transform .2s ease;
+}
+.job::before{
+  content:"";position:absolute;left:-33px;top:30px;width:14px;height:14px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--accent);box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.job:hover{transform:translateY(-4px)}
+.job header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;margin-bottom:8px;align-items:baseline}
+.job h3{font-size:24px;letter-spacing:-.03em}
+.job .when{font:500 12px var(--mono);color:var(--muted)}
+.job:first-child .when{color:var(--accent);background:color-mix(in srgb, var(--accent) 12%, transparent);padding:4px 9px;border-radius:99px}
+.job .co{color:var(--muted);font-weight:500;margin:0 0 12px}
+.job ul{margin:0;padding-left:18px;display:grid;gap:7px;max-width:78ch}
+.award{
+  display:inline-block;margin:0 0 12px;font:500 12px var(--mono);
+  background:color-mix(in srgb, var(--warm) 16%, transparent);color:var(--warm);
+  padding:4px 10px;border-radius:99px;
+}
+.grid{display:grid;gap:22px;counter-reset:app}
+.card{
+  counter-increment:app;
+  background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;
+  display:flex;flex-direction:column;gap:12px;min-width:0;
+  box-shadow:var(--shadow);transition:transform .2s ease;
+}
+.card:hover{transform:translateY(-4px)}
+.card h3{font-size:30px;letter-spacing:-.03em}
+.card h3::before{
+  content:counter(app, decimal-leading-zero);
+  display:block;margin-bottom:6px;
+  font:500 12px var(--mono);letter-spacing:.14em;color:var(--accent);
+}
+.card p{margin:0;color:var(--muted);font-size:16px}
+.stack{display:flex;gap:8px;flex-wrap:wrap}
+.stack span{font:500 12px var(--mono);border:1px solid var(--line);padding:4px 9px;border-radius:999px;background:color-mix(in srgb, var(--bg) 70%, transparent)}
+.shots{
+  display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;min-width:0;
+  min-height:336px;
+  background:radial-gradient(420px 180px at 20% 0%, rgba(79,195,204,.2), transparent 60%), #0c141b;
+  border-radius:18px;padding:18px 16px 14px;
+  scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent;
+}
+.shots img{
+  display:block;flex:0 0 auto;height:300px;width:calc(300px * 419 / 910);max-width:none;
+  scroll-snap-align:start;object-fit:cover;object-position:top;
+  border-radius:18px;background:#101820;box-shadow:0 16px 30px rgba(0,0,0,.35);
+  transition:transform .25s ease;
+}
+.shots img:hover{transform:translateY(-6px)}
+.store{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.store a{
+  font-weight:600;font-size:15px;text-decoration:none;border-radius:999px;
+  padding:8px 14px;border:1.5px solid var(--accent);transition:background .18s ease, color .18s ease, transform .18s ease;
+}
+.store a:hover{background:var(--accent);color:var(--accent-ink);transform:translateY(-2px)}
+.skills{display:grid;grid-template-columns:1fr;gap:14px}
+.sk{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;
+  box-shadow:var(--shadow);transition:transform .2s ease;
+}
+.sk:hover{transform:translateY(-3px)}
+.sk h3{font:500 12px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px}
+.sk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sk li{font-size:15px;border:1px solid var(--line);padding:5px 12px;border-radius:999px}
+.sk.feature{
+  background:
+    radial-gradient(280px 180px at 100% 0%, rgba(79,195,204,.28), transparent 60%),
+    #12202b;
+  color:#e8eef2;border-color:#1c3c42;
+}
+.sk.feature h3{color:var(--glow)}
+.sk.feature li{border-color:rgba(255,255,255,.16);color:#e8eef2}
+.edu{
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 28px;
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 24px;align-items:center;
+  box-shadow:var(--shadow);
+}
+.edu b{font:700 26px var(--display);letter-spacing:-.03em}
+.edu small{display:block;color:var(--muted);font:500 13px var(--mono);margin-top:6px}
+.gpa{text-align:right}
+.gpa strong{display:block;font:700 56px/1 var(--display);color:var(--accent);letter-spacing:-.05em}
+.gpa small{margin-top:4px}
+.contact-band{
+  background:
+    radial-gradient(620px 280px at 100% 0%, rgba(217,83,43,.28), transparent 55%),
+    radial-gradient(520px 320px at 0% 100%, rgba(79,195,204,.22), transparent 60%),
+    var(--poster);
+  color:var(--poster-ink);
+  padding-block:80px 28px;
+}
+.contact-band .eyebrow{color:#ff8a65}
+.contact-band h2{font-size:clamp(44px,7vw,84px);color:#fff;letter-spacing:-.05em;max-width:10ch;margin-bottom:18px}
+.contact-band p{margin:0 0 28px;max-width:46ch;color:var(--poster-muted);font-size:18px}
+.contact-band a{color:var(--glow)}
+.row{display:grid;grid-template-columns:1fr;gap:14px}
+.row div{
+  border-top:1px solid rgba(255,255,255,.12);padding-top:12px;
+}
+.row small{display:block;color:#9fb0bc;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.14em;margin-bottom:4px}
+.row span,.row a{font-weight:600;font-size:18px;overflow-wrap:anywhere}
+footer{padding:8px 0 36px;color:#7f909b;font-size:14px}
+@media (min-width:720px){
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-top:0;border-left:1px solid #e4ebef}
+  .stat:nth-child(3){border-top:1px solid #e4ebef}
+  .stat:nth-child(4){border-left:1px solid #e4ebef}
+  .row{grid-template-columns:1.3fr 1.4fr .8fr}
+}
+@media (min-width:1040px){
+  .stats{grid-template-columns:1fr 1.4fr .85fr .85fr}
+  .stat + .stat,.stat:nth-child(3){border-top:0;border-left:1px solid #e4ebef}
+}
+@media (min-width:900px){
+  .card{
+    display:grid;grid-template-columns:minmax(260px,.78fr) 1.35fr;
+    column-gap:22px;row-gap:10px;align-items:center;padding:18px;
+  }
+  .card h3,.card p,.card .stack,.card .store{grid-column:1;padding-inline:10px}
+  .card .shots{grid-column:2;grid-row:1 / span 5;align-self:center;min-height:376px}
+  .shots img{height:340px;width:calc(340px * 419 / 910)}
+  .skills{grid-template-columns:1.15fr 1fr}
+  .sk.feature{grid-row:span 2}
+}
+@media (max-width:800px){
+  .hero-grid{grid-template-columns:1fr;padding-block:36px 20px;gap:26px}
+  .hero-grid::before{display:none}
+  .portrait{order:-1;max-width:210px}
+  .hero h1{max-width:none}
+  .hero p{font-size:16px}
+  .nav .wrap{flex-wrap:wrap;row-gap:2px;padding-block:8px}
+  .links{width:100%;margin-left:0;flex-wrap:wrap}
+  .links a{font-size:14px;padding:5px 6px}
+  html{scroll-padding-top:112px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .anim .marquee-track{animation:ticker 32s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .anim .hero-copy > *{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
+  .anim .hero-copy > *:nth-child(2){animation-delay:.1s}
+  .anim .hero-copy > *:nth-child(3){animation-delay:.18s}
+  .anim .hero-copy > *:nth-child(4){animation-delay:.26s}
+  .anim .portrait{animation:rise .8s .05s cubic-bezier(.2,.7,.2,1) backwards}
+  .anim .reveal{opacity:0;transform:translateY(18px)}
+  .anim .reveal.show{opacity:1;transform:none;transition:opacity .6s ease, transform .6s ease}
+  .anim .reveal.show .job,
+  .anim .reveal.show .card,
+  .anim .reveal.show .sk{animation:rise .55s cubic-bezier(.2,.7,.2,1) backwards}
+  .anim .reveal.show .job:nth-child(2),
+  .anim .reveal.show .card:nth-child(2){animation-delay:.08s}
+  .anim .reveal.show .card:nth-child(3){animation-delay:.14s}
+  .anim .reveal.show .tl::before{animation:draw .7s ease backwards}
+}
+@keyframes ticker{to{transform:translateX(-50%)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes draw{from{transform:scaleY(0);transform-origin:top}to{transform:scaleY(1);transform-origin:top}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>Mohit <i>Dochak</i></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#experience">Experience</a>
+      <a href="#apps">Apps</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="tag">React Native developer · Hisar, Haryana, India</span>
+      <h1>I ship <em>React Native</em> apps to both app stores.</h1>
+      <p>I'm Mohit, a mobile developer with 4+ years of experience building cross-platform iOS and Android apps in React Native and TypeScript. I work on payments, push notifications, performance and releases, from the first commit to App Store and Google Play.</p>
+      <div class="cta">
+        <a class="btn primary" href="#apps">See published apps</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <img class="me" src="profile.jpg" width="231" height="291" alt="Portrait of Mohit Dochak">
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span>React Native</span><span>TypeScript</span><span>iOS</span><span>Android</span><span>Firebase</span><span>Redux Saga</span><span>GraphQL</span><span>Shopify</span><span>Payments</span><span>Jest</span><span>Native modules</span>
+      </div>
+      <div class="marquee-group">
+        <span>React Native</span><span>TypeScript</span><span>iOS</span><span>Android</span><span>Firebase</span><span>Redux Saga</span><span>GraphQL</span><span>Shopify</span><span>Payments</span><span>Jest</span><span>Native modules</span>
+      </div>
+    </div>
+  </div>
+  <div class="wrap stats-slot">
+    <div class="stats reveal">
+      <div class="stat"><b>4+</b><span>years building mobile apps</span></div>
+      <div class="stat"><b class="range"><span>88%</span><span class="arrow">→</span><span>99%</span></b><span>crash-free rate lifted on Wasalt apps</span></div>
+      <div class="stat"><b>3</b><span>apps live on App Store and Google Play</span></div>
+      <div class="stat"><b>4</b><span>junior developers mentored</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block wrap reveal" id="experience">
+  <div class="sec-head">
+    <span class="num" aria-hidden="true">01</span>
+    <div>
+      <div class="eyebrow">Experience</div>
+      <h2>Where I've worked</h2>
+    </div>
+  </div>
+  <div class="tl">
+    <article class="job">
+      <header><h3>Software Engineer (React Native)</h3><span class="when">Jan 2026 – Present</span></header>
+      <p class="co">BluGrid Technologies Pvt. Ltd.</p>
+      <ul>
+        <li>Build cross-platform React Native features for fitness, class booking and e-commerce on iOS and Android.</li>
+        <li>Integrate Shopify APIs and SimplyBook services (REST, JSON) for orders and class reservations.</li>
+        <li>Implement email OTP authentication and API-based session handling, and troubleshoot API failures and booking sync issues.</li>
+        <li>Own releases end to end, from Android builds and iOS TestFlight testing to production deployment, while building reusable components.</li>
+      </ul>
+    </article>
+    <article class="job">
+      <header><h3>Software Engineer (React Native)</h3><span class="when">Jun 2022 – Dec 2025</span></header>
+      <p class="co">Quara Digital Pvt. Ltd. · promoted from Associate Software Engineer (Jun 2022 – Mar 2024) in Apr 2024</p>
+      <span class="award">Kudos Award for mobile development performance</span>
+      <ul>
+        <li>Delivered the Wasalt Consumer and Wasalt Business apps for property search, purchases, auctions and broker listings, published on both stores.</li>
+        <li>Integrated REST APIs, GraphQL, JSON data and AEM Headless CMS to deliver app content efficiently.</li>
+        <li>Managed state and async workflows with Redux (Flux), Redux Saga, MobX and Context API, with Axios for networking.</li>
+        <li>Connected HyperPay and Tap Payments gateways, plus Tabby and Tamara instalments, for property-listing payments.</li>
+        <li>Wrote Android and iOS native modules for push notifications and deep-link routing, and implemented Firebase messaging.</li>
+        <li>Structured code with Clean Architecture, the Repository Pattern, reusable components and custom Hooks.</li>
+        <li>Practised TDD with unit and component tests in Jest and React Native Testing Library.</li>
+        <li>Helped lift the crash-free rate from 88% to 99% by optimizing list rendering and debugging crashes.</li>
+        <li>Worked with designers, backend developers and QA, mentored four junior developers, reviewed code and supported store releases.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="block wrap reveal" id="apps">
+  <div class="sec-head">
+    <span class="num" aria-hidden="true">02</span>
+    <div>
+      <div class="eyebrow">Published apps</div>
+      <h2>Live on the stores</h2>
+    </div>
+  </div>
+  <div class="grid">
+    <article class="card">
+      <h3>Wasalt Consumer</h3>
+      <p>Property search and auctions app.</p>
+      <div class="shots" tabindex="0" role="group" aria-label="Wasalt Consumer screenshots">
+        <img src="wasalt-1-welcome.jpg" width="419" height="910" alt="Wasalt welcome screen with options for buying and renting, daily rentals, auctions and adding a listing">
+        <img src="wasalt-2-listings.jpg" width="419" height="910" alt="Wasalt property listings for sale in Saudi Arabia with search, filters and WhatsApp and call buttons">
+        <img src="wasalt-3-daily-rentals.jpg" width="419" height="910" alt="Wasalt daily rentals in Riyadh with nightly prices and a reserve button">
+        <img src="wasalt-4-rental-detail.jpg" width="419" height="910" alt="Wasalt daily rental details with photos, bedrooms, bathrooms, area and a reserve now bar">
+        <img src="wasalt-5-more.jpg" width="419" height="910" alt="Wasalt more menu with properties, get matched, auctions, add property and language switch">
+      </div>
+      <div class="stack"><span>React Native</span><span>JavaScript</span><span>TypeScript</span><span>Redux Saga</span><span>Context API</span><span>REST APIs</span><span>GraphQL</span><span>AEM Headless CMS</span><span>Axios</span><span>Firebase</span><span>Push notifications</span><span>Deep links</span><span>Jest</span></div>
+      <div class="store">
+        <a href="https://play.google.com/store/apps/details?id=com.wasalt.app" target="_blank" rel="noopener" aria-label="Wasalt Consumer on Google Play">Google Play</a>
+        <a href="https://apps.apple.com/sa/app/id1588885673" target="_blank" rel="noopener" aria-label="Wasalt Consumer on the App Store">App Store</a>
+      </div>
+    </article>
+    <article class="card">
+      <h3>Wasalt Business</h3>
+      <p>Broker listing management app.</p>
+      <div class="shots" tabindex="0" role="group" aria-label="Wasalt Business screenshots">
+        <img src="wasalt-business-1-welcome.jpg" width="419" height="910" alt="Wasalt Business welcome screen listing auctions, listings and daily rentals">
+        <img src="wasalt-business-2-dashboard.jpg" width="419" height="910" alt="Wasalt Business dashboard with help links and a bottom tab bar">
+        <img src="wasalt-business-3-listings.jpg" width="419" height="910" alt="Wasalt Business my listings screen with status labels, filters and add-ons">
+        <img src="wasalt-business-4-listing-detail.jpg" width="419" height="910" alt="Wasalt Business listing detail with location map">
+        <img src="wasalt-business-5-purchases.jpg" width="419" height="910" alt="Wasalt Business purchases screen with featured listing credits">
+      </div>
+      <div class="stack"><span>React Native</span><span>JavaScript</span><span>TypeScript</span><span>Redux</span><span>Native modules</span><span>REST APIs</span><span>GraphQL</span><span>HyperPay</span><span>Tap Payments</span><span>Tabby</span><span>Tamara</span><span>Jest</span></div>
+      <div class="store">
+        <a href="https://play.google.com/store/apps/details?id=wasaltBusiness.app.com" target="_blank" rel="noopener" aria-label="Wasalt Business on Google Play">Google Play</a>
+        <a href="https://apps.apple.com/sa/app/id1663527328" target="_blank" rel="noopener" aria-label="Wasalt Business on the App Store">App Store</a>
+      </div>
+    </article>
+    <article class="card">
+      <h3>Kayanee</h3>
+      <p>Health and fitness app for women with class booking, shopping and wellness content.</p>
+      <div class="shots" tabindex="0" role="group" aria-label="Kayanee screenshots">
+        <img src="kayanee-1-home.jpg" width="419" height="910" alt="Kayanee home screen with a promotional banner and bottom tabs for home, shop, book, cart and wishlist">
+        <img src="kayanee-2-shop.jpg" width="419" height="910" alt="Kayanee shop screen with catalog search and categories">
+        <img src="kayanee-3-new-arrivals.jpg" width="419" height="910" alt="Kayanee new arrivals product grid with prices and color options">
+        <img src="kayanee-4-product.jpg" width="419" height="910" alt="Kayanee product page with color choice and add to cart button">
+        <img src="kayanee-5-added-to-cart.jpg" width="419" height="910" alt="Kayanee added to cart confirmation with product suggestions">
+        <img src="kayanee-6-checkout.jpg" width="419" height="910" alt="Kayanee checkout form with contact and delivery fields">
+        <img src="kayanee-7-account.jpg" width="419" height="910" alt="Kayanee account screen with sign in and settings">
+        <img src="kayanee-8-reviews.jpg" width="419" height="910" alt="Kayanee product reviews with rating breakdown">
+      </div>
+      <div class="stack"><span>React Native</span><span>TypeScript</span><span>Shopify APIs</span><span>SimplyBook</span><span>REST APIs</span><span>JSON</span><span>Email OTP auth</span><span>TestFlight</span><span>Android builds</span></div>
+      <div class="store">
+        <a href="https://play.google.com/store/apps/details?id=com.kayanee.mobile&amp;hl=en_IN" target="_blank" rel="noopener" aria-label="Kayanee on Google Play">Google Play</a>
+        <a href="https://apps.apple.com/sa/app/kayanee/id6458789928" target="_blank" rel="noopener" aria-label="Kayanee on the App Store">App Store</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="block wrap reveal" id="skills">
+  <div class="sec-head">
+    <span class="num" aria-hidden="true">03</span>
+    <div>
+      <div class="eyebrow">Skills</div>
+      <h2>Technical skills</h2>
+    </div>
+  </div>
+  <div class="skills">
+    <div class="sk feature"><h3>Mobile and languages</h3><ul><li>React Native (CLI)</li><li>JavaScript (ES6+)</li><li>TypeScript</li><li>Dart</li><li>Flutter</li><li>Hooks</li><li>React Navigation</li><li>AsyncStorage</li><li>iOS</li><li>Android</li></ul></div>
+    <div class="sk"><h3>State management</h3><ul><li>Redux (Flux)</li><li>Redux Saga</li><li>MobX</li><li>Context API</li></ul></div>
+    <div class="sk"><h3>APIs and CMS</h3><ul><li>REST APIs</li><li>JSON</li><li>GraphQL</li><li>AEM Headless CMS</li><li>Axios</li><li>Shopify</li><li>SimplyBook</li></ul></div>
+    <div class="sk"><h3>Native, release and tools</h3><ul><li>Native modules</li><li>Android Studio</li><li>Xcode</li><li>Firebase Cloud Messaging</li><li>TestFlight</li><li>App Store and Google Play deployment</li><li>Git</li><li>GitLab</li><li>CI/CD</li><li>Postman</li></ul></div>
+    <div class="sk"><h3>Testing and quality</h3><ul><li>TDD</li><li>Jest</li><li>React Native Testing Library</li><li>Clean Architecture</li><li>Repository Pattern</li><li>Performance optimization</li><li>Crash analysis</li><li>Code reviews</li><li>Security best practices</li></ul></div>
+  </div>
+</section>
+
+<section class="block wrap reveal" id="education">
+  <div class="sec-head">
+    <span class="num" aria-hidden="true">04</span>
+    <div>
+      <div class="eyebrow">Education</div>
+      <h2>Where I studied</h2>
+    </div>
+  </div>
+  <div class="edu">
+    <div><b>B.Tech, Computer Science and Engineering</b><small>Lovely Professional University · Aug 2018 – Aug 2022</small></div>
+    <div class="gpa"><strong>7.0</strong><small>CGPA</small></div>
+  </div>
+</section>
+</main>
+<section class="contact-band reveal" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Contact</div>
+    <h2>Let's work together</h2>
+    <p>I'm open to React Native roles and freelance projects. Tell me what you're building and I'll reply with how I can help.</p>
+    <div class="row">
+      <div><small>Email</small><a href="mailto:Mohitdochakdu.567@gmail.com">Mohitdochakdu.567@gmail.com</a></div>
+      <div><small>LinkedIn</small><a href="https://linkedin.com/in/mohit-dochak-45b425174" target="_blank" rel="noopener">linkedin.com/in/mohit-dochak-45b425174</a></div>
+      <div><small>Location</small><span>Hisar, Haryana, India</span></div>
+    </div>
+    <footer>© 2026 Mohit Dochak</footer>
+  </div>
+</section>
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.links a'));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var bar = document.querySelector('.progress');
+  function setCurrent(current) {
+    links.forEach(function (a, i) {
+      if (sections[i] && sections[i] === current) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  function onScroll() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
+    var nav = document.querySelector('.nav');
+    var navBottom = nav ? nav.getBoundingClientRect().bottom : 0;
+    var pad = parseFloat(getComputedStyle(doc).scrollPaddingTop) || navBottom;
+    var line = Math.max(navBottom, pad) + 16;
+    var current = null;
+    sections.forEach(function (section) {
+      if (section && section.getBoundingClientRect().top <= line) current = section;
+    });
+    if (window.scrollY >= max - 4) {
+      for (var i = sections.length - 1; i >= 0; i--) {
+        var rect = sections[i] && sections[i].getBoundingClientRect();
+        if (rect && rect.bottom > navBottom && rect.top < window.innerHeight) {
+          current = sections[i];
+          break;
+        }
+      }
+    }
+    setCurrent(current);
+  }
+  links.forEach(function (a) {
+    a.addEventListener('click', function () {
+      setCurrent(document.querySelector(a.getAttribute('href')));
+    });
+  });
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  var nodes = document.querySelectorAll('.reveal');
+  if (!document.documentElement.classList.contains('anim')) return;
+  if (!('IntersectionObserver' in window)) {
+    nodes.forEach(function (n) { n.classList.add('show'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('show');
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+  nodes.forEach(function (n) { io.observe(n); });
+})();
+</script>
+</body>
+</html>
